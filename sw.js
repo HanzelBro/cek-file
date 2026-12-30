@@ -1,5 +1,5 @@
 // Membuat halaman bisa dibuka offline, dan menerima file dari menu Bagikan di Android.
-const SHELL = 'halaman-v5';
+const SHELL = 'halaman-v6';
 const FILES = ['./', 'kompres.html', 'style.css', 'app.js', 'apk.js', 'cfb.js', 'common.js', 'exe.js', 'foto.js',
   'inspect.js', 'jpeg.js', 'kompres.js', 'kompres-media.js', 'kompres-office.js', 'kompres-pdf.js', 'office.js', 'pdf.js', 'rules.js', 'zip.js', 'manifest.webmanifest',
   'pustaka/pdf-lib.min.js', 'pustaka/mediabunny.min.js', 'pustaka/mediabunny.worker.js', 'icons/192.png', 'icons/512.png'];

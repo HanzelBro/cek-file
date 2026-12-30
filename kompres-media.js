@@ -112,6 +112,7 @@ async function compressAudio(job) {
     throw new FileError(`Batas ${choice.label} terlalu kecil untuk audio ini. Paling kecil sekitar ${formatSize(12_000 * duration / 8 / 0.95)}.`);
   }
   const aac = await pickAac(wanted, await audioFormat(audio));
+  if (!aac && !await canEncodeAudio('opus')) throw new FileError('Browser ini belum bisa mengecilkan audio. Coba dengan Chrome atau Edge.');
   const rate = aac ?? Math.round(Math.min(wanted, 128_000));
   const blob = await convert(job, aac ? new Mp4OutputFormat() : new OggOutputFormat(), {
     audio: { codec: aac ? 'aac' : 'opus', quality: new Quality({ bitrate: rate }), forceTranscode: true },
