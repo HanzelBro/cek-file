@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- connect-src 'none': browser sendiri yang melarang halaman ini mengirim data ke mana pun. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1f2124">
+  <meta name="description" content="Kecilkan ukuran foto, video, PDF, dan dokumen langsung di perangkatmu. Filenya tidak diunggah.">
+  <title>Kompres foto, video, dan dokumen | Cek File</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/192.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="kompres.js"></script>
+</head>
+<body>
+  <header class="merek">
+    <span>Cek File</span>
+    <nav aria-label="Halaman">
+      <a href="./">Periksa</a>
+      <a href="kompres.html" aria-current="page">Kompres</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="rambu" id="rambu" data-keadaan="awal" aria-labelledby="judul">
+      <form id="pengaturan" class="pesan" novalidate>
+        <h1 id="judul">File terlalu besar? Kecilkan di sini.</h1>
+        <p>Bisa foto, video, audio, PDF, dan dokumen Office. Dikerjakan di perangkatmu dan tidak diunggah.</p>
+
+        <fieldset>
+          <legend>Mau sekecil apa?</legend>
+          <div class="pilihan" role="group" aria-labelledby="label-batas">
+            <p id="label-batas">Paling besar</p>
+            <label><input type="radio" name="target" value="200"> 200 KB</label>
+            <label><input type="radio" name="target" value="500" checked> 500 KB</label>
+            <label><input type="radio" name="target" value="1000"> 1 MB</label>
+            <span class="pasangan">
+              <label><input type="radio" name="target" value="lain" id="target-lain"> Lainnya</label>
+              <span class="angka">
+              <input type="number" id="ukuran-lain" min="1" max="9999" step="1" value="300" required inputmode="numeric" aria-label="Ukuran lainnya">
+              <select id="satuan" aria-label="Satuan ukuran">
+                <option value="1">KB</option>
+                <option value="1000">MB</option>
+              </select>
+              </span>
+            </span>
+          </div>
+          <div class="pilihan" role="group" aria-labelledby="label-mutu">
+            <p id="label-mutu">Atau pilih mutunya</p>
+            <label><input type="radio" name="target" value="tinggi"> Tinggi</label>
+            <label><input type="radio" name="target" value="sedang"> Sedang</label>
+            <label><input type="radio" name="target" value="rendah"> Rendah, paling kecil</label>
+          </div>
+        </fieldset>
+
+        <div class="tombol">
+          <span class="tombol-utama">
+            <label for="file" id="label-pilih">Pilih file</label>
+            <input type="file" id="file" multiple>
+          </span>
+          <button type="submit" class="tombol-kedua" id="ulangi" hidden>Ulangi dengan pilihan ini</button>
+        </div>
+        <p class="khusus-laptop">Bisa juga dengan menyeret filenya ke halaman ini.</p>
+        <p id="status" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <section id="hasil" class="hasil" aria-labelledby="judul-hasil" hidden>
+      <h2 id="judul-hasil" tabindex="-1">Hasil</h2>
+      <ul id="daftar" class="daftar"></ul>
+    </section>
+
+    <section class="hasil" aria-labelledby="judul-cara">
+      <h2 id="judul-cara">Yang terjadi pada filemu</h2>
+      <p>File aslinya tidak pernah diubah. Yang kamu unduh adalah salinannya.</p>
+      <dl class="cara">
+        <dt>Foto</dt>
+        <dd>Disimpan ulang sebagai JPG, atau WebP kalau latarnya transparan. Lokasi, tanggal, dan data kamera di dalamnya ikut dihapus.</dd>
+        <dt>Video, audio</dt>
+        <dd>Disimpan ulang dengan mutu lebih rendah, biasanya sebagai MP4 atau M4A. Data lokasi di dalam video dihapus.</dd>
+        <dt>PDF, Office</dt>
+        <dd>Hanya gambar di dalamnya yang dikecilkan. Teksnya tetap bisa dicari dan disalin. Dokumen bertanda tangan digital atau e-meterai dibiarkan, supaya tetap sah.</dd>
+        <dt>File lain</dt>
+        <dd>Dijadikan ZIP, dan isinya tidak berubah.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Gratis dan open source. Kodenya boleh diperiksa siapa saja.</p>
+  </footer>
+</body>
+</html>

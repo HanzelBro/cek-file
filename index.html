@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- connect-src 'none': browser sendiri yang melarang halaman ini mengirim data ke mana pun. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1f2124">
+  <meta name="description" content="Periksa file kiriman sebelum dibuka: APK, EXE, PDF, dokumen Office, ZIP, dan lainnya. Filenya tidak diunggah.">
+  <title>Cek File: periksa file kiriman sebelum dibuka</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/192.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="merek">
+    <span>Cek File</span>
+    <nav aria-label="Halaman">
+      <a href="./" aria-current="page">Periksa</a>
+      <a href="kompres.html">Kompres</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="rambu" id="rambu" data-keadaan="awal" aria-labelledby="judul">
+      <div class="simbol" id="simbol" aria-hidden="true"></div>
+      <div class="pesan">
+        <h1 id="judul" tabindex="-1">Dapat kiriman file? Periksa dulu, jangan langsung dibuka.</h1>
+        <p id="keterangan">Bisa APK, EXE, PDF, Word, Excel, ZIP, dan lainnya. File hanya dibaca di perangkatmu dan tidak diunggah.</p>
+        <p id="nama-file" class="nama-file" hidden></p>
+        <div class="tombol">
+          <label class="tombol-utama">
+            <span id="label-pilih">Pilih file</span>
+            <input type="file" id="file">
+          </label>
+          <button type="button" class="tombol-kedua" id="bagikan" hidden>Bagikan hasil</button>
+        </div>
+        <p class="khusus-laptop">Bisa juga dengan menyeret filenya ke halaman ini.</p>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="hasil" class="hasil" aria-labelledby="judul-hasil" hidden>
+      <h2 id="judul-hasil">Yang ditemukan di file ini</h2>
+      <ul id="temuan" class="temuan"></ul>
+      <p id="tanpa-temuan" hidden>Tidak ada tanda berisiko yang dikenali Cek File.</p>
+      <div id="lanjutan" class="lanjutan" hidden>
+        <h3>Langkah berikutnya di laptop</h3>
+        <ol>
+          <li><strong>Pindai dengan Microsoft Defender.</strong> Klik kanan filenya, lalu pilih Scan with Microsoft Defender.</li>
+          <li id="langkah-program"><strong>Cek nama pembuatnya.</strong> Klik kanan, pilih Properties, lalu buka tab Digital Signatures. Kalau tab itu tidak ada, unduh ulang dari situs resminya.</li>
+          <li id="langkah-dokumen"><strong>Telepon pengirimnya.</strong> Tanyakan apakah file ini memang dikirim olehnya, dan untuk apa.</li>
+        </ol>
+        <p>Masih ragu? Unggah sendiri ke <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal (buka tab baru)</a>. File di sana bisa dilihat pihak lain, jadi jangan unggah file pribadi. Hasil bersih juga bukan jaminan aman.</p>
+      </div>
+      <h3>Data file</h3>
+      <dl id="data-file"></dl>
+      <p class="catatan" id="catatan"></p>
+    </section>
+
+    <div class="bantuan">
+      <section aria-labelledby="judul-terlanjur">
+        <h2 id="judul-terlanjur">Sudah terlanjur dibuka?</h2>
+        <h3>APK di HP</h3>
+        <ol>
+          <li><strong>Matikan internet HP itu.</strong> Data seluler dan Wi-Fi, dua-duanya.</li>
+          <li><strong>Telepon bank dari HP lain.</strong> Pakai nomor resmi di belakang kartu ATM, lalu minta blokir sementara.</li>
+          <li><strong>Hapus aplikasinya.</strong> Kalau tidak bisa dihapus, cabut dulu izin admin perangkat dan aksesibilitasnya di Pengaturan.</li>
+          <li><strong>Ganti PIN dan kata sandi dari perangkat lain.</strong> Mulai dari bank, email, lalu WhatsApp.</li>
+          <li><strong>Kabari kontakmu.</strong> File yang sama bisa terkirim ke mereka atas namamu.</li>
+        </ol>
+        <h3>Program atau dokumen di laptop</h3>
+        <ol>
+          <li><strong>Putuskan internet laptop itu.</strong> Matikan Wi-Fi atau cabut kabelnya.</li>
+          <li><strong>Ganti kata sandi dari HP.</strong> Mulai dari email dan bank, lalu keluarkan semua perangkat yang sedang login.</li>
+          <li><strong>Jalankan pemindaian offline.</strong> Buka Windows Security, Virus &amp; threat protection, Scan options, lalu Microsoft Defender Antivirus (offline scan).</li>
+        </ol>
+      </section>
+      <section aria-labelledby="judul-wa">
+        <h2 id="judul-wa">Memeriksa langsung dari WhatsApp</h2>
+        <p>Di HP Android, buka menu Chrome, lalu pilih <strong>Tambahkan ke layar utama</strong>. Setelah itu, tekan lama pesan berisi file itu di WhatsApp, pilih <strong>Bagikan</strong>, lalu <strong>Cek File</strong>. Filenya tidak perlu dibuka.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Gratis dan open source. Kodenya boleh diperiksa siapa saja.</p>
+  </footer>
+</body>
+</html>
